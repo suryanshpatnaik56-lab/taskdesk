@@ -72,8 +72,8 @@ export const plainClick = (e: Pick<MouseEvent, 'button' | 'metaKey' | 'ctrlKey' 
  * blocks every other page.
  */
 export const PREVIEW_OK =
-  /^(https:\/\/((?:[\w-]+\.)*claude\.ai|(?:[\w-]+\.)*claude\.site|[\w-]+\.[\w-]+\.ts\.net)(:\d+)?|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?|http:\/\/[a-f0-9]{12,32}\.share\.localhost(:\d+)?)(\/|$)/;
-const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/;
+  /^(https:\/\/((?:[\w-]+\.)*claude\.ai|(?:[\w-]+\.)*claude\.site|[\w-]+\.[\w-]+\.ts\.net)(:\d+)?|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?|http:\/\/[a-f0-9]{12,32}\.share\.localhost(:\d+)?)(\/|$|\?|#)/;
+const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$|\?|#)/;
 
 /** Whether a task's localhost is the person's Mac: a task on the Mac (server mode: the place \`my-mac\`, Mac mode: this Mac). */
 export function localhostIsMac(server: boolean, task: Pick<Task, 'place'> | null | undefined): boolean {

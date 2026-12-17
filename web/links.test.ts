@@ -40,6 +40,12 @@ test('previewable: tailnet and claude.ai pages, localhost only when it is the Ma
   assert.equal(previewable('http://localhost:5173/', true), true);
   assert.equal(previewable('http://127.0.0.1:5173/x', true), true);
   assert.equal(previewable('http://localhost:5173/', false), false);
+  // A query or a fragment right after the host or port is the same page: it opens beside the chat too.
+  assert.equal(previewable('http://localhost:5173?tab=2', true), true);
+  assert.equal(previewable('http://localhost:5173#/settings', true), true);
+  assert.equal(previewable('https://box.tailXXXX.ts.net:5701?x=1', false), true);
+  assert.equal(previewable('http://localhost:5173?tab=2', false), false);
+  assert.equal(previewable('http://localhost.evil.com?x', true), false);
   assert.equal(previewable('https://github.com/x/pull/1', true), false);
   assert.equal(previewable('https://example.com/', true), false);
   assert.equal(previewable('http://box.tailXXXX.ts.net/', true), false);
